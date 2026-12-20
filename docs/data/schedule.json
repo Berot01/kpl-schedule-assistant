@@ -3,14 +3,14 @@
   "source": "wanplus_schedule_and_match_details",
   "source_url": "https://wanplus.cn/kog/schedule",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-19T14:23:53+08:00",
+  "updated_at": "2026-12-20T14:31:15+08:00",
   "coverage_dates": [
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-20"
+    "2026-12-19"
   ],
   "matches": []
 }
