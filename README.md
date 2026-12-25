@@ -1,8 +1,16 @@
-# KPL 每日赛程助手 · V1.0
+# KPL 每日赛程助手
 
-一个**不用自购服务器**的网页 PWA：查看今天、明天、未来七天可用的 KPL 赛程。GitHub Actions 每天自动抓取公开网页，成功后部署 GitHub Pages；可选地通过 PushPlus 向自己微信推送当天比赛。
+不用服务器的 KPL 赛程 PWA：看今天、明天和未来七天，有比赛才微信提醒。
 
-> 这是非官方个人练习项目。数据来自 [玩加电竞 KOG 赛程](https://wanplus.cn/kog/schedule) 及其单场详情页面，**并非稳定、官方授权的公开 API**。网站改版、风控、临时改期都可能影响结果；请以 [KPL 官网](https://kpl.qq.com/) 为准。数据获取失败不替换旧数据、不发提醒。项目没有实时直播比分能力。
+▶️ **[在线演示](https://berot01.github.io/kpl-schedule-assistant/)**（可添加到手机主屏幕）
+
+- **全自动**：GitHub Actions 每天抓取赛程并部署 Pages，支持离线缓存
+- **不扰人**：PushPlus 微信推送，无赛 / 抓取失败 / 过期数据都不发，同一天不重复
+- **不造假**：抓取失败保留旧数据并标注时间；5 个离线测试覆盖解析与通知判断
+
+技术栈：Python · GitHub Actions · GitHub Pages + 原生 JS/CSS · PushPlus
+
+> 非官方个人项目，数据来自玩加电竞公开赛程页，赛程以 [KPL 官网](https://kpl.qq.com) 为准。
 
 ## 文件结构
 
