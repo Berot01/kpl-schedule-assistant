@@ -4,11 +4,13 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+from html import escape
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = ROOT / "docs" / "data" / "schedule.json"
@@ -37,6 +39,37 @@ def decide(data: dict, state: dict, now: datetime):
     return matches, ""
 
 
+def build_html(matches: list[dict], today: str) -> str:
+    """微信内置浏览器兼容的轻量赛事卡片。"""
+    cards = []
+    for i, item in enumerate(matches, 1):
+        tm = escape(str(item.get("time", "--:--")))
+        a = escape(str(item.get("team_a", "待定")))
+        b = escape(str(item.get("team_b", "待定")))
+        event = escape(str(item.get("event", "KPL 赛事")))
+        url = str(item.get("url", ""))
+        u = urlparse(url)
+        link = (f'<a href="{escape(url, quote=True)}" style="display:inline-block;padding:10px 14px;border-radius:8px;background:#ff694b;color:#fff;text-decoration:none;font-size:13px;font-weight:bold;">比赛详情 →</a>' if u.scheme == "https" and u.netloc else "")
+        cards.append(f"""<div style="background:#ffffff;border-radius:13px;border:1px solid #e9edf4;padding:17px 16px;margin-bottom:12px;">
+<div style="font-size:11px;color:#8290a2;letter-spacing:1px;">MATCH {i:02d} · {event}</div>
+<div style="font-size:29px;color:#fb694d;font-weight:bold;margin:13px 0 9px;">{tm}<span style="font-size:12px;color:#8290a2;font-weight:normal;">　北京时间</span></div>
+<div style="font-size:18px;font-weight:bold;color:#19253a;line-height:1.6;margin:0 0 17px;">{a}<span style="font-size:11px;color:#ff694b;padding:0 7px;">VS</span>{b}</div>
+{link}
+</div>""")
+    return f"""<div style="background:#f3f6fb;padding:15px 10px;font-family:Arial,'Microsoft YaHei',sans-serif;">
+<div style="max-width:560px;margin:auto;">
+<div style="background:#182740;border-radius:15px 15px 0 0;padding:23px 19px;">
+<div style="font-size:11px;letter-spacing:2px;color:#a9bbd4;">KPL / MATCH DAY</div>
+<div style="font-size:26px;font-weight:bold;color:#ffffff;line-height:1.4;margin:9px 0;">今天有 {len(matches)} 场比赛<span style="color:#ff7657;">.</span></div>
+<div style="font-size:13px;color:#c4d1e4;">{escape(today)} · 北京时间 UTC+8</div>
+</div>
+<div style="background:#f8fafc;padding:14px 12px 5px;border:1px solid #e7ebf3;border-radius:0 0 15px 15px;">
+{''.join(cards)}
+<div style="font-size:12px;line-height:1.8;color:#8591a3;text-align:center;padding:8px 0 13px;">赛程可能调整，以赛事官方信息为准。<br>
+<a href="https://berot01.github.io/kpl-schedule-assistant/" style="color:#476ba4;text-decoration:none;">打开 KPL 每日赛程助手 →</a></div>
+</div></div></div>"""
+
+
 def main() -> int:
     token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
     if not token:
@@ -51,50 +84,10 @@ def main() -> int:
         return 0
     today = now.date().isoformat()
     matches.sort(key=lambda m: m["time"])
-    cards = []
-    for item in matches:
-        cards.append(f"""
-        <div style="background:#ffffff;border:1px solid #eaeaea;border-radius:16px;padding:16px;margin:14px 0;">
-            <div style="font-size:13px;color:#666;">{item['event']}</div>
-            <div style="font-size:30px;font-weight:700;color:#ff6a3d;margin:10px 0 6px;">
-                {item['time']}
-            </div>
-            <div style="font-size:20px;font-weight:700;color:#222;line-height:1.6;">
-                {item['team_a']}
-                <span style="font-size:14px;color:#999;padding:0 6px;">VS</span>
-                {item['team_b']}
-            </div>
-            <div style="margin-top:14px;">
-                <a href="{item['url']}"
-                   style="display:inline-block;background:#1677ff;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:14px;">
-                   查看详情
-                </a>
-            </div>
-        </div>
-        """)
-
-    html_content = f"""
-    <div style="background:#f5f7fb;padding:20px;font-family:Arial,'Microsoft YaHei',sans-serif;">
-        <div style="max-width:720px;margin:0 auto;background:#0f2747;color:#fff;border-radius:22px;padding:24px;">
-            <div style="font-size:28px;font-weight:800;">KPL 今日赛程</div>
-            <div style="font-size:14px;color:#d9e6ff;margin-top:8px;">
-                日期：{today}（北京时间） · 共 {len(matches)} 场
-            </div>
-
-            <div style="margin-top:20px;">
-                {''.join(cards)}
-            </div>
-
-            <div style="font-size:13px;color:#c7d3ea;margin-top:18px;line-height:1.7;">
-                温馨提示：赛程可能临时调整，请以赛事官方信息为准。
-            </div>
-        </div>
-    </div>
-    """
-
+    html_content = build_html(matches, today)
     payload = {
         "token": token,
-        "title": f"KPL 今日赛程 · {today} · {len(matches)} 场",
+        "title": f"KPL 今日 {len(matches)} 场比赛 · {today}",
         "content": html_content,
         "template": "html",
         "channel": "wechat",
