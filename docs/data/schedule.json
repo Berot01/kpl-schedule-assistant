@@ -3,14 +3,166 @@
   "source": "wanplus_schedule_and_match_details",
   "source_url": "https://wanplus.cn/kog/schedule",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-30T15:59:37+08:00",
+  "updated_at": "2026-12-31T15:59:25+08:00",
   "coverage_dates": [
     "2026-12-28",
     "2026-12-29",
+    "2026-12-30",
     "2026-12-31",
     "2027-01-01",
     "2027-01-02",
     "2027-01-03"
   ],
-  "matches": []
+  "matches": [
+    {
+      "id": "95511",
+      "date": "2026-12-30",
+      "time": "14:00",
+      "team_a": "西安WE",
+      "team_b": "深圳DYG",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95511.html"
+    },
+    {
+      "id": "95512",
+      "date": "2026-12-30",
+      "time": "17:00",
+      "team_a": "成都AG超玩会",
+      "team_b": "长沙TES.A",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95512.html"
+    },
+    {
+      "id": "95513",
+      "date": "2026-12-30",
+      "time": "20:00",
+      "team_a": "重庆狼队",
+      "team_b": "北京WB",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95513.html"
+    },
+    {
+      "id": "95514",
+      "date": "2026-12-31",
+      "time": "14:00",
+      "team_a": "上海EDG.M",
+      "team_b": "常山UUG",
+      "event": "2027KPL春季赛",
+      "status": "live",
+      "url": "https://wanplus.cn/schedule/95514.html"
+    },
+    {
+      "id": "95515",
+      "date": "2026-12-31",
+      "time": "17:00",
+      "team_a": "桐乡情久",
+      "team_b": "佛山DRG.TCG",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95515.html"
+    },
+    {
+      "id": "95516",
+      "date": "2026-12-31",
+      "time": "20:00",
+      "team_a": "北京JDG",
+      "team_b": "武汉eStarPro",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95516.html"
+    },
+    {
+      "id": "95517",
+      "date": "2027-01-01",
+      "time": "14:00",
+      "team_a": "南通Hero久竞",
+      "team_b": "西安WE",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95517.html"
+    },
+    {
+      "id": "95518",
+      "date": "2027-01-01",
+      "time": "17:00",
+      "team_a": "KSG",
+      "team_b": "深圳DYG",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95518.html"
+    },
+    {
+      "id": "95519",
+      "date": "2027-01-01",
+      "time": "20:00",
+      "team_a": "广州TTG",
+      "team_b": "上海RNG.M",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95519.html"
+    },
+    {
+      "id": "95664",
+      "date": "2027-01-02",
+      "time": "14:00",
+      "team_a": "济南RW侠",
+      "team_b": "上海EDG.M",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95664.html"
+    },
+    {
+      "id": "95665",
+      "date": "2027-01-02",
+      "time": "17:00",
+      "team_a": "杭州LGD.NBW",
+      "team_b": "北京WB",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95665.html"
+    },
+    {
+      "id": "95666",
+      "date": "2027-01-02",
+      "time": "20:00",
+      "team_a": "北京JDG",
+      "team_b": "成都AG超玩会",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95666.html"
+    },
+    {
+      "id": "95667",
+      "date": "2027-01-03",
+      "time": "14:00",
+      "team_a": "南通Hero久竞",
+      "team_b": "KSG",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95667.html"
+    },
+    {
+      "id": "95676",
+      "date": "2027-01-03",
+      "time": "17:00",
+      "team_a": "广州TTG",
+      "team_b": "武汉eStarPro",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95676.html"
+    },
+    {
+      "id": "95677",
+      "date": "2027-01-03",
+      "time": "20:00",
+      "team_a": "重庆狼队",
+      "team_b": "常山UUG",
+      "event": "2027KPL春季赛",
+      "status": "scheduled",
+      "url": "https://wanplus.cn/schedule/95677.html"
+    }
+  ]
 }
