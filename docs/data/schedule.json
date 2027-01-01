@@ -3,7 +3,7 @@
   "source": "wanplus_schedule_and_match_details",
   "source_url": "https://wanplus.cn/kog/schedule",
   "timezone": "Asia/Shanghai",
-  "updated_at": "2026-12-31T15:59:25+08:00",
+  "updated_at": "2027-01-01T16:30:00+08:00",
   "coverage_dates": [
     "2026-12-28",
     "2026-12-29",
@@ -51,7 +51,7 @@
       "team_a": "上海EDG.M",
       "team_b": "常山UUG",
       "event": "2027KPL春季赛",
-      "status": "live",
+      "status": "scheduled",
       "url": "https://wanplus.cn/schedule/95514.html"
     },
     {
